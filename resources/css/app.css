@@ -1,0 +1,133 @@
+@layer theme, base, components, pages, utilities;
+
+/* Css */
+@import 'tailwindcss';
+@import "./base.css" layer(base);
+@import "./components.css" layer(components);
+@import "./pages.css" layer(pages);
+
+/* Fonts */
+@import "@fontsource/nunito/latin.css";
+@import "../fonts/fontawesome/css/all.min.css";
+@import "../fonts/keenicons/styles.bundle.css";
+
+/* Preline UI */
+@import "../../node_modules/preline/variants.css";
+@source "../../node_modules/preline/dist/*.js";
+
+/* Laravel */
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans : "Nunito", sans-serif;
+    --font-inter: "Nunito", sans-serif;
+
+    --color-primary        : #ec8804;
+    --color-primary-focus  : #d47803;
+    --color-primary-light  : #f5a947;
+
+    --color-secondary      : #6b7280;
+    --color-secondary-focus: #4b5563;
+    --color-secondary-light: #9ca3af;
+    
+    --color-accent         : #f59e0b;
+    --color-accent-focus   : #d97706;
+    --color-accent-light   : #fbbf24;
+
+    --color-info           : #3b82f6;
+    --color-info-focus     : #2563eb;
+    --color-info-light     : #60a5fa;
+
+    --color-success        : #10b981;
+    --color-success-focus  : #059669;
+    --color-success-light  : #34d399;
+
+    --color-warning        : #f59e0b;
+    --color-warning-focus  : #d97706;
+    --color-warning-light  : #fbbf24;
+
+    --color-error          : #ef4444;
+    --color-error-focus    : #dc2626;
+    --color-error-light    : #f87171;
+
+    --color-navy-50        : #e7e9ef;
+    --color-navy-100       : #c2c9d6;
+    --color-navy-200       : #a3adc2;
+    --color-navy-300       : #697a9b;
+    --color-navy-400       : #5c6b8a;
+    --color-navy-450       : #465675;
+    --color-navy-500       : #384766;
+    --color-navy-600       : #313e59;
+    --color-navy-700       : #26334d;
+    --color-navy-750       : #222e45;
+    --color-navy-800       : #202b40;
+    --color-navy-900       : #192132;
+
+    --color-slate-150      : #e9eef5;
+
+    --shadow-soft                : 0 3px 10px 0 rgb(48 46 56 / 6%);
+    --shadow-soft-dark           : 0 3px 10px 0 rgb(25 33 50 / 30%);
+    --text-tiny                  : 0.625rem;
+    --text-tiny--line-height     : 0.8125rem;
+    --text-tiny-plus             : 0.6875rem;
+    --text-tiny-plus--line-height: 0.875rem;
+    --text-xs-plus               : 0.8125rem;
+    --text-xs-plus--line-height  : 1.125rem;
+    --text-sm-plus               : 0.9375rem;
+    --text-sm-plus--line-height  : 1.375rem;
+    --animate-shimmer            : shimmer 2s linear infinite;
+
+    @keyframes fade-out {
+        0% {
+            opacity: 1;
+            visibility: visible;
+        }
+        100% {
+            opacity: 0;
+            visibility: hidden;
+        }
+    }
+
+    @keyframes shimmer {
+        from {
+            background-position: 0 0;
+        }
+        to {
+            background-position: -200% 0;
+        }
+    }
+}
+
+@layer base {
+    @keyframes fade-out {
+        0% {
+            opacity: 1;
+            visibility: visible;
+        }
+        100% {
+            opacity: 0;
+            visibility: hidden;
+        }
+    }
+    *,
+    ::after,
+    ::before,
+    ::backdrop,
+    ::file-selector-button {
+        border-color: var(--color-gray-200, currentColor);
+    }
+}
+
+@layer base {
+    button:not(:disabled),
+    [role="button"]:not(:disabled) {
+        cursor: pointer;
+    }
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@custom-variant hover (&:hover);
